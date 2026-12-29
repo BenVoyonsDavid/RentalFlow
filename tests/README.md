@@ -38,3 +38,10 @@ La suite `npm run test:app-market` vérifie que les neuf pages de tableau de bor
 Les modifications d'extensions ne deviennent visibles aux utilisateurs Wix qu'après la publication d'une nouvelle version de l'application. La prévisualisation ne publie pas de version App Market.
 
 Les extensions Wix de cycle de vie (installation, changement de forfait, désinstallation) disposent d'un test de structure dans `test:app-market`. Leur enregistrement côté Wix doit être confirmé par les journaux de l'application, après activation de la version, sans aucun test de désinstallation destructeur.
+
+## RentalFlow 12.13 — post-release regression gate
+
+- `npm run test:post-release` : simulations of existing payment receipts and plan rights, dashboard-only BI reporting through the Wix-managed SDK, and lifecycle callbacks (no real installs, removals or charges).
+- `npm run test:extension-runtime` : builds the nine dashboard extensions and three lifecycle event extensions with the installed Wix builder, confirming metadata, stable IDs and handler sources. Recheck registered metadata in Developer Center after any Wix release.
+
+On 29 December 2026, Developer Center showed v12.12, three distinct lifecycle subscriptions, and seven failed deliveries for installation/removal. Successful local simulations do not establish live delivery; diagnose the registered routes and validate on a dedicated development instance before a release.

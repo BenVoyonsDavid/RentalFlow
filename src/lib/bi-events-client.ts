@@ -19,13 +19,12 @@ export async function sendRentalFlowBiEvent(
     });
 
     if (!response.ok) {
-      const details = await response.text().catch(() => '');
-      console.warn('RentalFlow BI event was rejected.', response.status, details);
+      console.warn('RentalFlow BI event was rejected.', response.status);
       return false;
     }
     return true;
-  } catch (error) {
-    console.warn('RentalFlow BI event could not be sent.', error);
+  } catch {
+    console.warn('RentalFlow BI event could not be sent.');
     return false;
   }
 }
